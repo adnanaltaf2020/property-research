@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Cleansing Tool | Northwood Capital</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #3498db; --success: #27ae60; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; width: 100%; max-width: 600px; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h1 { color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent); padding-left: 15px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        button { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s; background: #ecf0f1; color: var(--primary); }
+        button:hover { background: #dcdde1; transform: translateY(-1px); }
+        .btn-search { background: var(--accent); color: white; }
+        .btn-search:hover { background: #2980b9; }
+        .sop-note { font-size: 0.8rem; color: #7f8c8d; margin-top: 20px; background: #f9f9f9; padding: 10px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Contact Cleansing Assistant</h1>
+    
+    <div class="input-group">
+        <label>Property Address (Required)</label>
+        <input type="text" id="address" placeholder="e.g. 123 Main St, Muskegon, MI" oninput="updateLinks()">
+    </div>
+
+    <div class="input-group">
+        <label>Owner / Business Name (Optional)</label>
+        <input type="text" id="owner" placeholder="e.g. Blue Sky LLC" oninput="updateLinks()">
+    </div>
+
+    <div class="grid">
+        <button class="btn-search" onclick="runSearch('tax')">1. Check Tax Records</button>
+        <button class="btn-search" onclick="runSearch('deceased')">2. Deceased Check</button>
+        <button class="btn-search" onclick="runSearch('biz')">3. Business Lookup</button>
+        <button class="btn-search" onclick="runSearch('senior')">4. Find Senior Contact</button>
+        <button class="btn-search" onclick="runSearch('linkedin')">5. LinkedIn Verify</button>
+        <button onclick="clearFields()">Clear All</button>
+    </div>
+
+    <div class="sop-note">
+        <strong>SOP Reminder:</strong> Priority goes to the Senior Title (CEO/President). Always verify if the business is tied to the property address before finalizing.
+    </div>
+</div>
+
+<script>
+    function runSearch(type) {
+        const addr = document.getElementById('address').value;
+        const owner = document.getElementById('owner').value;
+        if (!addr) return alert("Please enter a property address first.");
+
+        let q = "";
+        switch(type) {
+            case 'tax': q = `"${addr}" property owner tax records`; break;
+            case 'deceased': q = (owner || addr) + " obituary deceased"; break;
+            case 'biz': q = owner ? `"${owner}" entity search business lookup` : `who owns the business at "${addr}"`; break;
+            case 'senior': q = `"${owner || addr}" CEO President Director Owner`; break;
+            case 'linkedin': q = `site:linkedin.com "${owner || addr}"`; break;
+        }
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank');
+    }
+
+    function clearFields() {
+        document.getElementById('address').value = "";
+        document.getElementById('owner').value = "";
+    }
+</script>
+
+</body>
+</html>
